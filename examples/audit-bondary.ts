@@ -3,9 +3,9 @@
  * Demo: run the audit pipeline on all Bondary contracts.
  *
  * Usage:
- *   BONDARY_PATH=/path/to/bondary/src tsx examples/audit-bondary.ts
+ *   BONDARY_PATH=/path/to/Bondary/src tsx examples/audit-bondary.ts
  *
- * Defaults BONDARY_PATH to ../../bondary/src (sibling repo checkout).
+ * Defaults BONDARY_PATH to ../../Bondary/src (sibling repo checkout).
  */
 import 'dotenv/config'
 import fs from 'fs'
@@ -13,14 +13,15 @@ import path from 'path'
 import { runAuditPipeline } from '../src/pipeline/orchestrator'
 import { defaultConfig } from '../config/default'
 
-const BONDARY_SRC = process.env.BONDARY_PATH ?? path.resolve(__dirname, '../../bondary/src')
+const BONDARY_SRC = process.env.BONDARY_PATH ?? path.resolve(__dirname, '../../Bondary/src')
 
 const CONTRACTS = [
-  'BondVault.sol',
+  'CorporateBond.sol',
   'BondaryMarketplace.sol',
-  'BondVaultFactory.sol',
+  'BondFactory.sol',
+  'BondaryDeployment.sol',
   'BondaryFeeCollector.sol',
-  'BondaryWhitelist.sol'
+  'ComplianceManager.sol'
 ]
 
 async function main() {
